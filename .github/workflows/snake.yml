@@ -1,7 +1,7 @@
 name: Generate Snake Animation
 
 on:
-  schedule: # execute every 12 hours
+  schedule:
     - cron: "0 */12 * * *"
   workflow_dispatch:
   push:
@@ -17,9 +17,9 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v3
+        uses: actions/checkout@v4
 
-      - name: Generate snake animation (dark theme)
+      - name: Generate snake animation (dark & light themes)
         uses: Platane/snk/svg-only@v3
         with:
           github_user_name: NaBil-GHE
@@ -27,8 +27,8 @@ jobs:
             dist/github-contribution-grid-snake-dark.svg?palette=github-dark
             dist/github-contribution-grid-snake.svg?palette=github-light
 
-      - name: Push snake.svg to output branch
-        uses: crazy-max/ghaction-github-pages@v4.0.0
+      - name: Push snake SVGs to output branch
+        uses: crazy-max/ghaction-github-pages@v4
         with:
           target_branch: output
           build_dir: dist
